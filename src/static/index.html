@@ -23,11 +23,14 @@
           </button>
           <div id="user-info" class="hidden">
             <span id="display-name"></span>
+            <button id="manage-announcements-button" class="icon-button" type="button" aria-haspopup="dialog">Announcements</button>
             <button id="logout-button">Logout</button>
           </div>
         </div>
       </div>
     </header>
+
+    <div id="announcement-banner" class="announcement-banner hidden" aria-label="Announcements" aria-live="polite"></div>
 
     <main>
       <section id="activities-container">
@@ -134,9 +137,47 @@
       </div>
     </div>
 
+    <dialog id="announcements-dialog" aria-labelledby="announcements-title">
+      <div class="announcements-dialog-header">
+        <div>
+          <p class="announcement-eyebrow">School updates</p>
+          <h2 id="announcements-title">Manage announcements</h2>
+          <p>Share timely news with everyone visiting the activities page.</p>
+        </div>
+        <button type="button" id="close-announcements" class="announcement-close" aria-label="Close announcements dialog">&times;</button>
+      </div>
+      <div class="announcements-dialog-body">
+        <div class="announcement-editor">
+          <h3 id="announcement-form-title">New announcement</h3>
+          <form id="announcement-form">
+            <label for="announcement-message">Message</label>
+            <textarea id="announcement-message" rows="3" maxlength="500" required placeholder="What would you like everyone to know?"></textarea>
+            <div class="announcement-dates">
+              <div>
+                <label for="announcement-start">Start date <span>(optional)</span></label>
+                <input id="announcement-start" type="date" />
+              </div>
+              <div>
+                <label for="announcement-expiration">Expiration date</label>
+                <input id="announcement-expiration" type="date" required />
+              </div>
+            </div>
+            <p class="announcement-hint">Dates are in UTC. Messages remain visible through their expiration date.</p>
+            <div class="announcement-form-actions">
+              <button type="submit" id="save-announcement">Publish announcement</button>
+              <button type="button" id="cancel-announcement-edit" class="announcement-secondary hidden">Cancel edit</button>
+            </div>
+          </form>
+        </div>
+        <div class="announcement-list-heading">
+          <h3>All announcements</h3>
+          <span>Including scheduled and expired</span>
+        </div>
+        <p id="announcement-feedback" class="announcement-feedback hidden" role="status"></p>
+        <div id="announcement-list" class="announcement-list" aria-live="polite"></div>
+      </div>
+    </dialog>
+
     <script src="app.js"></script>
   </body>
-  <div class="announcement-banner">
-  📢 Activity registration is open until the end of the month. Don't lose your spot!
-</div>
 </html>
